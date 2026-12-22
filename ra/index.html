@@ -162,6 +162,8 @@ footer{text-align:center;color:var(--mute);font-size:12px;margin-top:24px}
 .file.keep{border-style:solid;border-color:#B9C7E8;background:#EEF2FB}
 .file.keep .ico{background:#fff;color:#3F61B2}
 input[readonly]{background:#F5F6F4;color:var(--gray)}
+/* 아이폰: 입력칸 글자가 16px 보다 작으면 누를 때 화면이 저절로 커짐 → 아이폰에서만 16px */
+@supports (-webkit-touch-callout:none){input,select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>

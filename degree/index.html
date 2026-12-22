@@ -349,6 +349,8 @@ html,body{overflow-x:clip}
 /* 글이 채워지기 전 빈 칸이 보였다가 아래로 밀리는 것을 막음: 머리띠 자리를 미리 잡고, 나머지는 한 번 그려진 뒤 보임 */
 .deptband:empty{min-height:58px;box-sizing:content-box}@media (max-width:420px){.deptband:empty{min-height:44px}}
 .wrap:not(.rdy)>:not(.top):not(.homelink):not(.deptband){visibility:hidden;animation:rdy 0s 4s forwards}@keyframes rdy{to{visibility:visible}}
+/* 아이폰: 입력칸 글자가 16px 보다 작으면 누를 때 화면이 저절로 커짐 → 아이폰에서만 16px */
+@supports (-webkit-touch-callout:none){input,select,textarea{font-size:16px!important}}
 </style>
 
 <div class="wrap" role="main">
