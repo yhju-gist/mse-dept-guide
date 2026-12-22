@@ -119,6 +119,7 @@ table.law td:first-child{white-space:nowrap;font-weight:800;color:var(--gray)}
 .zoom img{max-width:100%;max-height:100%;background:#fff;border-radius:6px}
 .zoom span{position:absolute;top:10px;right:16px;color:#fff;font-size:28px;font-weight:700}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap:not(.rdy)>#tasks~*{visibility:hidden;animation:rdy 0s 4s forwards}@keyframes rdy{to{visibility:visible}} /* 단추 칸이 채워지기 전 아래 글이 보였다 밀리는 것 막음 */
 @media print{.band input,.search,.tasks,.helpme,.start,.ov,.zoom,.qh,.hint,.prog button{display:none!important}body.pt .hero,body.pt section.more,body.pt .foot{display:none!important}.st{break-inside:avoid}.shot img{width:220px;height:auto}.shot span{display:none}}
 </style>
 
@@ -304,4 +305,5 @@ $('lawt').innerHTML='<tr><th>조문</th><th>내용</th></tr>'+LAW.map(r=>`<tr><t
 $('faq').innerHTML=FAQ.map(q=>`<div><b>Q. ${q[0]}</b>${q[1]}</div>`).join('');
 $('gloss').innerHTML=GLOSS.map(g=>`<div><b>${g[0]}</b>${g[1]}</div>`).join('');
 renderTasks('');
+document.querySelector('.wrap').classList.add('rdy');
 </script>

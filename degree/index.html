@@ -346,6 +346,9 @@ label .sub{display:block;width:max-content;max-width:100%}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media (max-width:560px){.tn .c{width:46px;height:46px;font-size:13px;border-width:3px}.tl:before,.tl .bar{top:21px}.tn .t{font-size:11.5px}}
 html,body{overflow-x:clip}
+/* 글이 채워지기 전 빈 칸이 보였다가 아래로 밀리는 것을 막음: 머리띠 자리를 미리 잡고, 나머지는 한 번 그려진 뒤 보임 */
+.deptband:empty{min-height:58px;box-sizing:content-box}@media (max-width:420px){.deptband:empty{min-height:44px}}
+.wrap:not(.rdy)>:not(.top):not(.homelink):not(.deptband){visibility:hidden;animation:rdy 0s 4s forwards}@keyframes rdy{to{visibility:visible}}
 </style>
 
 <div class="wrap" role="main">
@@ -353,7 +356,7 @@ html,body{overflow-x:clip}
   <header class="top">
     <div>
       <h1 id="title">석사 학위 받기, 이 순서대로</h1>
-      <p id="sub"></p>
+      <p id="sub">2027년 2월 졸업(상반기 학위수여) · 체크하면 이 기기에 저장됩니다</p>
     </div>
     <div class="controls">
       <div class="seg" role="group" aria-label="과정 선택 / Program">
@@ -1046,5 +1049,5 @@ rb.onclick=()=>{const U=T();if(!armed){armed=true;cf.hidden=false;cf.textContent
 {const hadHash=readHash();const hasEn=/^#(ms|phd)-en/.test(location.hash);if(!hadHash&&state._lang)lang=state._lang;else if(!hasEn&&!state._lang){try{if(!/^ko/i.test(navigator.language||'ko'))lang='en'}catch(e){}}}
 if(0)document.getElementById('dept').onchange=e=>{dept=e.target.value;try{localStorage.setItem('gist-grad-dept',dept)}catch(x){}document.getElementById('editor').hidden=true;syncHash();render()};
 document.getElementById('ed-open').onclick=()=>openEditor(dept==='all');
-setupFolds();render();
+setupFolds();render();document.querySelector('.wrap').classList.add('rdy');
 </script>
